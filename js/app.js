@@ -432,6 +432,29 @@
     if (lastFocused && lastFocused.focus) lastFocused.focus();
   }
 
+  /* ---------------- Galerías ---------------- */
+
+  function galleryNode (photos) {
+    const grid = el('div', { class: 'gallery' });
+    (photos || []).forEach(p => {
+      grid.appendChild(el('figure', { class: 'shot' }, [
+        // width/height reservan el hueco antes de que cargue la foto:
+        // sin eso, las imágenes en diferido empujan el contenido y
+        // los enlaces a un apartado concreto se quedan cortos
+        el('img', {
+          src: p.f,
+          alt: p.c || '',
+          width: p.w || null,
+          height: p.h || null,
+          loading: 'lazy',
+          decoding: 'async'
+        }),
+        p.c ? el('figcaption', { text: p.c }) : null
+      ]));
+    });
+    return grid;
+  }
+
   /* ---------------- Render general ---------------- */
 
   function renderGroup (group) {
@@ -474,24 +497,7 @@
       case 'gallery': {
         const box = el('div', { class: 'group group-gallery' });
         if (group.t) box.appendChild(el('h3', { class: 'group-title', text: group.t }));
-        const grid = el('div', { class: 'gallery' });
-        (group.photos || []).forEach(p => {
-          grid.appendChild(el('figure', { class: 'shot' }, [
-            // width/height reservan el hueco antes de que cargue la foto:
-            // sin eso, las imágenes en diferido empujan el contenido y
-            // los enlaces a un apartado concreto se quedan cortos
-            el('img', {
-              src: p.f,
-              alt: p.c || '',
-              width: p.w || null,
-              height: p.h || null,
-              loading: 'lazy',
-              decoding: 'async'
-            }),
-            p.c ? el('figcaption', { text: p.c }) : null
-          ]));
-        });
-        box.appendChild(grid);
+        box.appendChild(galleryNode(group.photos));
         return box;
       }
 
@@ -506,6 +512,8 @@
           ]));
           const body = el('div', { class: 'acc-body' });
           paragraphs(item.d).forEach(p => body.appendChild(p));
+          // Cada apartado puede llevar sus propias fotos
+          if (item.photos && item.photos.length) body.appendChild(galleryNode(item.photos));
           details.appendChild(body);
           box.appendChild(details);
         });

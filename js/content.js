@@ -144,33 +144,7 @@ const CONTENT = {
           },
           {
             kind: 'gallery',
-            t: 'La casa por dentro',
-            photos: [
-              { f: 'images/salon.jpg', w: 1076, h: 806, c: 'El salón, en la planta baja.' },
-              { f: 'images/recibidor.jpg', w: 883, h: 495, c: 'El recibidor y la escalera que sube a las habitaciones.' },
-              { f: 'images/dormitorio-principal.jpg', w: 1076, h: 716, c: 'La habitación principal, con cama de matrimonio grande.' },
-              { f: 'images/dormitorio-individual.jpg', w: 1076, h: 806, c: 'La segunda habitación de la primera planta.' },
-              { f: 'images/buhardilla-cama.jpg', w: 884, h: 471, c: 'La buhardilla, con una cama individual.' },
-              { f: 'images/buhardilla-terraza.jpg', w: 883, h: 495, c: 'La buhardilla tiene su propia terraza.' },
-              { f: 'images/bano-principal.jpg', w: 1076, h: 806, c: 'Uno de los baños.' },
-              { f: 'images/bano-ducha.jpg', w: 1076, h: 1436, c: 'El otro baño, con ducha.' },
-              { f: 'images/casa-4-sillon.jpg', w: 1159, h: 2576, c: 'El sillón del salón: se abre con una palanca lateral.' },
-              { f: 'images/casa-5-despensa.jpg', w: 720, h: 1600, c: 'La despensa, con la lavadora y las neveras portátiles.' }
-            ]
-          },
-          {
-            kind: 'gallery',
-            t: 'Las terrazas',
-            photos: [
-              { f: 'images/terraza-mesa.jpg', w: 883, h: 496, c: 'La terraza con mesa, para comer fuera.' },
-              { f: 'images/terraza-vistas.jpg', w: 1075, h: 604, c: 'Otra de las terrazas.' },
-              { f: 'images/terraza-calle.jpg', w: 883, h: 495, c: 'Vistas desde la terraza.' },
-              { f: 'images/terraza-entrada.jpg', w: 1076, h: 603, c: 'La terraza de la entrada. Aquí están los flotadores para la playa.' }
-            ]
-          },
-          {
-            kind: 'gallery',
-            t: 'La piscina de la urbanización',
+            t: 'La urbanización y los alrededores',
             photos: [
               { f: 'images/piscina-dia.jpg', w: 1076, h: 712, c: 'La piscina grande, de uso comunitario. Abierta hasta las 21:00.' },
               { f: 'images/piscina-tarde.jpg', w: 1076, h: 716, c: 'La misma piscina a última hora de la tarde.' },
@@ -195,17 +169,35 @@ const CONTENT = {
               {
                 id: 'casa-distribucion',
                 t: 'Distribución de la casa',
-                d: 'La casa tiene 3 plantas:\nPlanta baja: cocina, salón y baño. Dos terrazas.\nPrimera planta: dos habitaciones (una con cama de matrimonio grande, otra con cama doble) y baño. Una terraza.\nÚltima planta: buhardilla con una cama individual (sin baño en esta planta). Otra terraza.\nToda la casa está abierta al uso, pero se recomienda dormir en la primera planta, donde están las dos habitaciones principales.'
+                d: 'La casa tiene 3 plantas:\nPlanta baja: cocina, salón y baño. Dos terrazas.\nPrimera planta: dos habitaciones (una con cama de matrimonio grande, otra con cama doble) y baño. Una terraza.\nÚltima planta: buhardilla con una cama individual (sin baño en esta planta). Otra terraza.\nToda la casa está abierta al uso, pero se recomienda dormir en la primera planta, donde están las dos habitaciones principales.',
+                photos: [
+                  { f: 'images/recibidor.jpg', w: 883, h: 495, c: 'El recibidor, nada más entrar.' },
+                  { f: 'images/escalera.jpg', w: 884, h: 495, c: 'La escalera que sube a las habitaciones.' },
+                  { f: 'images/dormitorio-principal.jpg', w: 1076, h: 716, c: 'La habitación principal, con cama de matrimonio grande.' },
+                  { f: 'images/dormitorio-individual.jpg', w: 1076, h: 806, c: 'La segunda habitación de la primera planta.' },
+                  { f: 'images/buhardilla-cama.jpg', w: 884, h: 471, c: 'La buhardilla, con una cama individual.' },
+                  { f: 'images/terraza-mesa.jpg', w: 883, h: 496, c: 'La terraza con mesa, para comer fuera.' },
+                  { f: 'images/terraza-vistas.jpg', w: 1075, h: 604, c: 'Otra de las terrazas.' },
+                  { f: 'images/terraza-calle.jpg', w: 883, h: 495, c: 'Vistas desde la terraza.' },
+                  { f: 'images/buhardilla-terraza.jpg', w: 883, h: 495, c: 'La buhardilla tiene su propia terraza.' }
+                ]
               },
               {
                 id: 'casa-cocina',
                 t: 'Cocina',
-                d: 'Está totalmente equipada, incluyendo lavavajillas, horno y microondas. Además hay café, aceite, sal y todo lo esencial para poder cocinar sin tener que comprarlo todo el primer día. También hay lavadora, con jabón y suavizante ya disponibles.\nLas cortinas de la cocina llevan un sistema de imanes, un poco raro la primera vez: no hay que tirar de ellas, se despegan.'
+                d: 'Está totalmente equipada, incluyendo lavavajillas, horno y microondas. Además hay café, aceite, sal y todo lo esencial para poder cocinar sin tener que comprarlo todo el primer día. También hay lavadora, con jabón y suavizante ya disponibles.\nLas cortinas de la cocina llevan un sistema de imanes, un poco raro la primera vez: no hay que tirar de ellas, se despegan.',
+                photos: [
+                  { f: 'images/cocina-completa.jpg', w: 1006, h: 806, c: 'La cocina, con mesa para comer dentro.' }
+                ]
               },
               {
                 id: 'casa-ropa',
                 t: 'Ropa de cama y aseo',
-                d: 'Hay sábanas, champú, jabón y toallas que se pueden usar sin problema.\nSi quieren cambiar las sábanas, hay un juego de repuesto en cada habitación.'
+                d: 'Hay sábanas, champú, jabón y toallas que se pueden usar sin problema.\nSi quieren cambiar las sábanas, hay un juego de repuesto en cada habitación.',
+                photos: [
+                  { f: 'images/bano-principal.jpg', w: 1076, h: 806, c: 'Uno de los baños.' },
+                  { f: 'images/bano-ducha.jpg', w: 1076, h: 1436, c: 'El otro baño, con ducha.' }
+                ]
               },
               {
                 id: 'casa-agua',
@@ -215,12 +207,20 @@ const CONTENT = {
               {
                 id: 'casa-salon',
                 t: 'El salón',
-                d: 'El sillón se abre con una palanca que hay en el lateral. Ese trono lo envidia hasta el rey emérito.'
+                d: 'El sillón se abre con una palanca que hay en el lateral. Ese trono lo envidia hasta el rey emérito.',
+                photos: [
+                  { f: 'images/salon.jpg', w: 1076, h: 806, c: 'El salón, en la planta baja.' },
+                  { f: 'images/sillon-palanca.jpg', w: 720, h: 1600, c: 'La palanca del sillón está en el lateral, marcada en verde.' }
+                ]
               },
               {
                 id: 'casa-piscina',
                 t: 'Piscina, playa y neveras portátiles',
-                d: 'La piscina de la urbanización está abierta hasta las 21:00. Se abre con una de las llaves del llavero (dentro del bloque con PIN se indica cuál).\nEn la terraza de la entrada hay flotadores: en la piscina no se pueden usar, pero para la playa van muy bien.\nEn la despensa hay dos neveras portátiles, una grande y otra pequeña dentro de la grande, y bolsas de la compra, incluidas las isotermas para congelados.'
+                d: 'La piscina de la urbanización está abierta hasta las 21:00. Se abre con una de las llaves del llavero (dentro del bloque con PIN se indica cuál).\nEn la terraza de la entrada hay flotadores: en la piscina no se pueden usar, pero para la playa van muy bien.\nEn la despensa hay dos neveras portátiles, una grande y otra pequeña dentro de la grande, y bolsas de la compra, incluidas las isotermas para congelados.',
+                photos: [
+                  { f: 'images/terraza-entrada.jpg', w: 1076, h: 603, c: 'La terraza de la entrada: aquí están los flotadores.' },
+                  { f: 'images/casa-5-despensa.jpg', w: 720, h: 1600, c: 'La despensa, con la lavadora y las neveras portátiles.' }
+                ]
               },
               {
                 id: 'casa-clima',
@@ -737,33 +737,7 @@ const CONTENT = {
           },
           {
             kind: 'gallery',
-            t: 'Inside the house',
-            photos: [
-              { f: 'images/salon.jpg', w: 1076, h: 806, c: 'The living room, on the ground floor.' },
-              { f: 'images/recibidor.jpg', w: 883, h: 495, c: 'The hallway and the stairs up to the bedrooms.' },
-              { f: 'images/dormitorio-principal.jpg', w: 1076, h: 716, c: 'The main bedroom, with a large double bed.' },
-              { f: 'images/dormitorio-individual.jpg', w: 1076, h: 806, c: 'The second bedroom on the first floor.' },
-              { f: 'images/buhardilla-cama.jpg', w: 884, h: 471, c: 'The attic room, with a single bed.' },
-              { f: 'images/buhardilla-terraza.jpg', w: 883, h: 495, c: 'The attic has a terrace of its own.' },
-              { f: 'images/bano-principal.jpg', w: 1076, h: 806, c: 'One of the bathrooms.' },
-              { f: 'images/bano-ducha.jpg', w: 1076, h: 1436, c: 'The other bathroom, with a shower.' },
-              { f: 'images/casa-4-sillon.jpg', w: 1159, h: 2576, c: 'The living room armchair: it reclines using a lever on the side.' },
-              { f: 'images/casa-5-despensa.jpg', w: 720, h: 1600, c: 'The pantry, with the washing machine and the cool boxes.' }
-            ]
-          },
-          {
-            kind: 'gallery',
-            t: 'The terraces',
-            photos: [
-              { f: 'images/terraza-mesa.jpg', w: 883, h: 496, c: 'The terrace with a table, for eating outside.' },
-              { f: 'images/terraza-vistas.jpg', w: 1075, h: 604, c: 'Another of the terraces.' },
-              { f: 'images/terraza-calle.jpg', w: 883, h: 495, c: 'The view from the terrace.' },
-              { f: 'images/terraza-entrada.jpg', w: 1076, h: 603, c: 'The entrance terrace. This is where the beach floats are kept.' }
-            ]
-          },
-          {
-            kind: 'gallery',
-            t: 'The complex pool',
+            t: 'The complex and its surroundings',
             photos: [
               { f: 'images/piscina-dia.jpg', w: 1076, h: 712, c: 'The large communal pool. Open until 9:00 PM.' },
               { f: 'images/piscina-tarde.jpg', w: 1076, h: 716, c: 'The same pool late in the afternoon.' },
@@ -788,17 +762,35 @@ const CONTENT = {
               {
                 id: 'casa-distribucion',
                 t: 'House layout',
-                d: 'The house has 3 floors:\nGround Floor: Kitchen, living room, and bathroom. Two terraces.\nFirst Floor: Two bedrooms (one with a large double bed, one with a standard double bed) and a bathroom. One terrace.\nTop Floor: Attic with a single bed (no bathroom on this floor). Another terrace.\nThe entire house is available for use, but it is recommended to sleep on the first floor where the two main bedrooms are located.'
+                d: 'The house has 3 floors:\nGround Floor: Kitchen, living room, and bathroom. Two terraces.\nFirst Floor: Two bedrooms (one with a large double bed, one with a standard double bed) and a bathroom. One terrace.\nTop Floor: Attic with a single bed (no bathroom on this floor). Another terrace.\nThe entire house is available for use, but it is recommended to sleep on the first floor where the two main bedrooms are located.',
+                photos: [
+                  { f: 'images/recibidor.jpg', w: 883, h: 495, c: 'The hallway, as you come in.' },
+                  { f: 'images/escalera.jpg', w: 884, h: 495, c: 'The stairs up to the bedrooms.' },
+                  { f: 'images/dormitorio-principal.jpg', w: 1076, h: 716, c: 'The main bedroom, with a large double bed.' },
+                  { f: 'images/dormitorio-individual.jpg', w: 1076, h: 806, c: 'The second bedroom on the first floor.' },
+                  { f: 'images/buhardilla-cama.jpg', w: 884, h: 471, c: 'The attic room, with a single bed.' },
+                  { f: 'images/terraza-mesa.jpg', w: 883, h: 496, c: 'The terrace with a table, for eating outside.' },
+                  { f: 'images/terraza-vistas.jpg', w: 1075, h: 604, c: 'Another of the terraces.' },
+                  { f: 'images/terraza-calle.jpg', w: 883, h: 495, c: 'The view from the terrace.' },
+                  { f: 'images/buhardilla-terraza.jpg', w: 883, h: 495, c: 'The attic has a terrace of its own.' }
+                ]
               },
               {
                 id: 'casa-cocina',
                 t: 'Kitchen',
-                d: "It is fully equipped, including a dishwasher, oven, and microwave. Essentials like coffee, cooking oil, salt, and basic cooking items are provided so you don't have to buy everything on day one. There is also a washing machine, with detergent and fabric softener ready to use.\nThe kitchen curtains work with magnets, which is a little odd the first time: do not pull them, they come apart."
+                d: "It is fully equipped, including a dishwasher, oven, and microwave. Essentials like coffee, cooking oil, salt, and basic cooking items are provided so you don't have to buy everything on day one. There is also a washing machine, with detergent and fabric softener ready to use.\nThe kitchen curtains work with magnets, which is a little odd the first time: do not pull them, they come apart.",
+                photos: [
+                  { f: 'images/cocina-completa.jpg', w: 1006, h: 806, c: 'The kitchen, with a table to eat indoors.' }
+                ]
               },
               {
                 id: 'casa-ropa',
                 t: 'Bedding & toiletries',
-                d: 'Bed sheets, shampoo, soap, and towels are available for your convenience.\nIf you want to change the sheets, there is a spare set in each bedroom.'
+                d: 'Bed sheets, shampoo, soap, and towels are available for your convenience.\nIf you want to change the sheets, there is a spare set in each bedroom.',
+                photos: [
+                  { f: 'images/bano-principal.jpg', w: 1076, h: 806, c: 'One of the bathrooms.' },
+                  { f: 'images/bano-ducha.jpg', w: 1076, h: 1436, c: 'The other bathroom, with a shower.' }
+                ]
               },
               {
                 id: 'casa-agua',
@@ -808,12 +800,20 @@ const CONTENT = {
               {
                 id: 'casa-salon',
                 t: 'The living room',
-                d: 'The armchair reclines using a lever on its side. It is the most comfortable seat in the house by some distance.'
+                d: 'The armchair reclines using a lever on its side. It is the most comfortable seat in the house by some distance.',
+                photos: [
+                  { f: 'images/salon.jpg', w: 1076, h: 806, c: 'The living room, on the ground floor.' },
+                  { f: 'images/sillon-palanca.jpg', w: 720, h: 1600, c: 'The armchair lever is on the side, circled in green.' }
+                ]
               },
               {
                 id: 'casa-piscina',
                 t: 'Pool, beach and cool boxes',
-                d: "The complex pool is open until 9:00 PM. It opens with one of the keys on the keyring (which one is shown inside the PIN-protected block).\nOn the entrance terrace there are inflatable floats: they are not allowed in the pool, but they are great for the beach.\nIn the pantry there are two cool boxes, a large one with a smaller one inside it, plus shopping bags including insulated ones for frozen food."
+                d: "The complex pool is open until 9:00 PM. It opens with one of the keys on the keyring (which one is shown inside the PIN-protected block).\nOn the entrance terrace there are inflatable floats: they are not allowed in the pool, but they are great for the beach.\nIn the pantry there are two cool boxes, a large one with a smaller one inside it, plus shopping bags including insulated ones for frozen food.",
+                photos: [
+                  { f: 'images/terraza-entrada.jpg', w: 1076, h: 603, c: 'The entrance terrace: this is where the floats are.' },
+                  { f: 'images/casa-5-despensa.jpg', w: 720, h: 1600, c: 'The pantry, with the washing machine and the cool boxes.' }
+                ]
               },
               {
                 id: 'casa-clima',

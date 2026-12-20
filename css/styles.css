@@ -664,14 +664,20 @@ body.is-searching .section { display: block; }
 
 /* ---------------- Galería y vídeo ---------------- */
 
+/* Columnas, no rejilla: con rejilla, una foto apaisada junto a una
+   vertical estira su tarjeta hasta igualarla y deja un bloque blanco
+   enorme debajo. En columnas cada foto ocupa solo lo suyo. */
 .gallery {
-  display: grid;
-  gap: 12px;
-  grid-template-columns: 1fr;
+  column-count: 1;
+  column-gap: 12px;
 }
 
 .shot {
-  margin: 0;
+  display: inline-block;
+  width: 100%;
+  margin: 0 0 12px;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
   background: var(--blanco);
   border: 1px solid var(--borde);
   border-radius: var(--radio);
@@ -813,7 +819,7 @@ body.is-searching .section { display: block; }
   body { font-size: 17px; }
   .cards { grid-template-columns: repeat(2, 1fr); }
   .quick-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-  .gallery { grid-template-columns: repeat(2, 1fr); }
+  .gallery { column-count: 2; }
   .video { max-height: 70vh; }
   main { padding: 8px 24px 80px; }
   .hero { min-height: 52vh; padding: 40px 24px 32px; }
@@ -846,6 +852,8 @@ body.is-searching .section { display: block; }
   .nav-desktop .nav-link:hover { background: var(--arena-2); color: var(--azul); }
   .nav-desktop .nav-link.is-active { background: var(--turquesa); color: var(--blanco); }
   .cards { grid-template-columns: repeat(3, 1fr); }
+  /* Las galerias se quedan en dos columnas: con tres, una foto muy
+     vertical desequilibra el reparto y deja una columna vacia. */
   .quick-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 }
 
@@ -867,7 +875,8 @@ body.is-searching .section { display: block; }
   main, body { padding-bottom: 0 !important; }
 
   /* Las fotos se imprimen pequeñas, de dos en dos */
-  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 6pt; }
+  .gallery { column-count: 2; column-gap: 6pt; }
+  .shot { margin-bottom: 6pt; }
   .shot {
     border: .5pt solid #999;
     box-shadow: none;
