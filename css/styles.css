@@ -609,6 +609,72 @@ main { max-width: var(--ancho); margin: 0 auto; padding: 4px 12px 64px; }
   overflow-wrap: anywhere;
 }
 
+/* ---------------- Galería y vídeo ---------------- */
+
+.gallery {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr;
+}
+
+.shot {
+  margin: 0;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 62vh;
+  /* contain, no cover: varias fotos llevan una marca dibujada encima
+     y recortarlas se cargaría justo lo que hay que ver */
+  object-fit: contain;
+  background: var(--arena-2);
+}
+
+.shot figcaption {
+  padding: 10px 12px;
+  font-size: .88rem;
+  line-height: 1.45;
+  color: var(--texto-suave);
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--azul);
+  box-shadow: var(--sombra);
+}
+
+/* ---------------- Bloque de acceso tras el PIN ---------------- */
+
+.access-block { margin: 18px 0 0; }
+
+.access-title {
+  font-family: var(--fuente-titulo);
+  font-weight: 600;
+  font-size: 1.02rem;
+  color: var(--turquesa-osc);
+  margin: 0 0 8px;
+}
+
+.access-list {
+  margin: 0 0 4px;
+  padding-left: 20px;
+}
+.access-list li { margin-bottom: 7px; }
+
+.photos-status { margin: 0 0 8px; font-size: .9rem; color: var(--texto-suave); }
+.photos-status.is-error { color: var(--coral-osc); font-weight: 600; }
+
 /* ---------------- Modal del QR ---------------- */
 
 .modal {
@@ -690,6 +756,8 @@ main { max-width: var(--ancho); margin: 0 auto; padding: 4px 12px 64px; }
   body { font-size: 17px; }
   .cards { grid-template-columns: repeat(2, 1fr); }
   .quick-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+  .video { max-height: 70vh; }
   main { padding: 8px 24px 80px; }
   .hero { min-height: 52vh; padding: 40px 24px 32px; }
   .searchbar { padding: 12px 24px; }
@@ -727,9 +795,22 @@ main { max-width: var(--ancho); margin: 0 auto; padding: 4px 12px 64px; }
 
   .topbar, .searchbar, .drawer, .modal, .top-btn,
   .card-actions, .quick-actions, .quick-grid,
-  .pin-form, .skip-link, .site-footer .print-hide {
+  .pin-form, .skip-link, .site-footer .print-hide,
+  .group-video, .photos-status {
     display: none !important;
   }
+
+  /* Las fotos se imprimen pequeñas, de dos en dos */
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 6pt; }
+  .shot {
+    border: .5pt solid #999;
+    box-shadow: none;
+    page-break-inside: avoid;
+  }
+  .shot img { max-height: 55mm; object-fit: contain; }
+  .shot figcaption { padding: 3pt 4pt; font-size: 8.5pt; }
+  .access-block { page-break-inside: avoid; }
+  .access-title { font-size: 11pt; }
 
   body {
     font-size: 10.5pt;

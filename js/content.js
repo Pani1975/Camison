@@ -82,7 +82,13 @@ const CONTENT = {
       qrTitle: 'Conectarse al WiFi',
       qrHelp: 'Escanea el código con la cámara del móvil para conectarte sin escribir la contraseña.',
       close: 'Cerrar',
-      printNote: 'Guía de la casa El Camisón · Playa de las Américas, Tenerife'
+      printNote: 'Guía de la casa El Camisón · Playa de las Américas, Tenerife',
+      videoFallback: 'Tu navegador no puede reproducir este vídeo.',
+      accessTitle: 'Cómo entrar',
+      privatePhotosTitle: 'Fotos de acceso',
+      privatePhotosLoading: 'Descifrando las fotos…',
+      privatePhotosError: 'No se pudieron cargar las fotos.',
+      photoHidden: 'Foto protegida con el PIN'
     },
 
     navExtra: [{ id: 'atardeceres', nav: 'Atardeceres' }],
@@ -119,6 +125,59 @@ const CONTENT = {
             t: 'Datos de acceso'
           },
           {
+            kind: 'video',
+            t: 'Llegar en coche',
+            d: 'Los últimos metros hasta la casa: la calle de entrada, la barrera del aparcamiento privado (se abre con el mando) y la zona donde se aparca.',
+            src: 'media/llegada.mp4',
+            poster: 'media/llegada-poster.jpg'
+          },
+          {
+            kind: 'gallery',
+            t: 'Para no perderse al llegar',
+            photos: [
+              { f: 'images/casa-1-barrera.jpg', c: 'La barrera del aparcamiento privado del residencial. Se abre con el mando.' },
+              { f: 'images/casa-2-aparcamiento.jpg', c: 'La zona de aparcamiento. No hay plaza asignada: se aparca donde se quiera.' },
+              { f: 'images/casa-3-puerta-peatonal.jpg', c: 'La puerta peatonal de entrada al complejo.' },
+              { f: 'images/paso-peatonal.jpg', c: 'El paso entre los bloques, ya dentro de la urbanización.' }
+            ]
+          },
+          {
+            kind: 'gallery',
+            t: 'La casa por dentro',
+            photos: [
+              { f: 'images/salon.jpg', c: 'El salón, en la planta baja.' },
+              { f: 'images/recibidor.jpg', c: 'El recibidor y la escalera que sube a las habitaciones.' },
+              { f: 'images/dormitorio-principal.jpg', c: 'La habitación principal, con cama de matrimonio grande.' },
+              { f: 'images/dormitorio-individual.jpg', c: 'La segunda habitación de la primera planta.' },
+              { f: 'images/buhardilla-cama.jpg', c: 'La buhardilla, con una cama individual.' },
+              { f: 'images/buhardilla-terraza.jpg', c: 'La buhardilla tiene su propia terraza.' },
+              { f: 'images/bano-principal.jpg', c: 'Uno de los baños.' },
+              { f: 'images/bano-ducha.jpg', c: 'El otro baño, con ducha.' },
+              { f: 'images/casa-4-sillon.jpg', c: 'El sillón del salón: se abre con una palanca lateral.' },
+              { f: 'images/casa-5-despensa.jpg', c: 'La despensa, con la lavadora y las neveras portátiles.' }
+            ]
+          },
+          {
+            kind: 'gallery',
+            t: 'Las terrazas',
+            photos: [
+              { f: 'images/terraza-mesa.jpg', c: 'La terraza con mesa, para comer fuera.' },
+              { f: 'images/terraza-vistas.jpg', c: 'Otra de las terrazas.' },
+              { f: 'images/terraza-calle.jpg', c: 'Vistas desde la terraza.' },
+              { f: 'images/terraza-entrada.jpg', c: 'La terraza de la entrada. Aquí están los flotadores para la playa.' }
+            ]
+          },
+          {
+            kind: 'gallery',
+            t: 'La piscina de la urbanización',
+            photos: [
+              { f: 'images/piscina-dia.jpg', c: 'La piscina grande, de uso comunitario. Abierta hasta las 21:00.' },
+              { f: 'images/piscina-tarde.jpg', c: 'La misma piscina a última hora de la tarde.' },
+              { f: 'images/parque-1.jpg', c: 'Zona verde de los alrededores.' },
+              { f: 'images/parque-2.jpg', c: 'Zona verde de los alrededores.' }
+            ]
+          },
+          {
             kind: 'info',
             t: 'La casa y el acceso',
             items: [
@@ -145,7 +204,22 @@ const CONTENT = {
               {
                 id: 'casa-ropa',
                 t: 'Ropa de cama y aseo',
-                d: 'Hay sábanas, champú, jabón y toallas que se pueden usar sin problema.'
+                d: 'Hay sábanas, champú, jabón y toallas que se pueden usar sin problema.\nSi quieren cambiar las sábanas, hay un juego de repuesto en cada habitación.'
+              },
+              {
+                id: 'casa-agua',
+                t: 'Agua',
+                d: 'El agua del grifo no es potable. Para beber y cocinar, agua embotellada; en el Mercadona de enfrente la tienen en garrafas.'
+              },
+              {
+                id: 'casa-salon',
+                t: 'El salón',
+                d: 'El sillón se abre con una palanca que hay en el lateral. Ese trono lo envidia hasta el rey emérito.\nLas cortinas llevan un sistema de imanes, un poco raro la primera vez: no hay que tirar de ellas, se despegan.'
+              },
+              {
+                id: 'casa-piscina',
+                t: 'Piscina, playa y neveras portátiles',
+                d: 'La piscina de la urbanización está abierta hasta las 21:00. Se abre con una de las llaves del llavero (dentro del bloque con PIN se indica cuál).\nEn la terraza de la entrada hay flotadores: en la piscina no se pueden usar, pero para la playa van muy bien.\nEn la despensa hay dos neveras portátiles, una grande y otra pequeña dentro de la grande, y bolsas de la compra, incluidas las isotermas para congelados.'
               },
               {
                 id: 'casa-clima',
@@ -240,6 +314,14 @@ const CONTENT = {
             kind: 'alert',
             t: 'Nota sobre las piscinas naturales',
             d: 'A pesar de ser sitios muy bonitos, no hay que meterse nunca en El Tancón, Cueva la Vaca (ambos en Santiago del Teide) ni en el Charco de la Laja (San Juan de la Rambla). Son lugares muy «instagrameables» pero extremadamente peligrosos, aunque puedan parecer lo contrario.'
+          },
+          {
+            kind: 'gallery',
+            t: 'La playa más cercana, a diez minutos andando',
+            photos: [
+              { f: 'images/playa-bano.jpg', c: 'La playa a un paseo de la casa.' },
+              { f: 'images/playa-palmeras.jpg', c: 'El paseo marítimo, temprano.' }
+            ]
           },
           {
             kind: 'places',
@@ -445,6 +527,17 @@ const CONTENT = {
           },
           {
             kind: 'places',
+            t: 'Un día en La Gomera',
+            intro: 'Estando en el sur, La Gomera es la mejor escapada de un día a otra isla: el puerto de Los Cristianos está a cinco minutos en coche y el ferry permite llevarse el coche, que es como mejor se aprovecha.',
+            places: [
+              { n: 'Valle Gran Rey', loc: 'La Gomera', d: 'Costa de ambiente muy hippy, en el extremo suroeste de la isla.', q: 'Valle Gran Rey La Gomera' },
+              { n: 'Parque Nacional de Garajonay', loc: 'La Gomera', d: 'Merece una caminata aunque sea corta.', q: 'Parque Nacional de Garajonay La Gomera' },
+              { n: 'Mirador de Los Roques', loc: 'La Gomera', d: 'Vistas de los roques volcánicos desde la carretera del parque.', q: 'Mirador de Los Roques Garajonay La Gomera' },
+              { n: 'Restaurante Casa Efigenia La Montaña', loc: 'Las Hayas, La Gomera', d: 'Para comer. El potaje de berros es muy famoso y muy rico.', q: 'Casa Efigenia La Montana Las Hayas La Gomera' }
+            ]
+          },
+          {
+            kind: 'places',
             t: 'Para alegrar la vista. Miradores',
             places: [
               { n: 'Mirador de Chipeque', loc: 'Subiendo al Teide desde La Esperanza', d: 'Vistas espectaculares si está despejado.', q: 'Mirador de Chipeque La Esperanza Tenerife' },
@@ -581,7 +674,13 @@ const CONTENT = {
       qrTitle: 'Connect to the Wi-Fi',
       qrHelp: 'Scan the code with your phone camera to connect without typing the password.',
       close: 'Close',
-      printNote: 'Guide to El Camisón house · Playa de las Américas, Tenerife'
+      printNote: 'Guide to El Camisón house · Playa de las Américas, Tenerife',
+      videoFallback: 'Your browser cannot play this video.',
+      accessTitle: 'Getting in',
+      privatePhotosTitle: 'Access photos',
+      privatePhotosLoading: 'Decrypting the photos…',
+      privatePhotosError: 'The photos could not be loaded.',
+      photoHidden: 'Photo protected by the PIN'
     },
 
     navExtra: [{ id: 'atardeceres', nav: 'Sunsets' }],
@@ -618,6 +717,59 @@ const CONTENT = {
             t: 'Access details'
           },
           {
+            kind: 'video',
+            t: 'Arriving by car',
+            d: 'The last few metres to the house: the approach road, the private car park barrier (it opens with the remote control) and the parking area.',
+            src: 'media/llegada.mp4',
+            poster: 'media/llegada-poster.jpg'
+          },
+          {
+            kind: 'gallery',
+            t: 'So you find everything on arrival',
+            photos: [
+              { f: 'images/casa-1-barrera.jpg', c: "The barrier to the complex's private car park. It opens with the remote control." },
+              { f: 'images/casa-2-aparcamiento.jpg', c: 'The parking area. There are no assigned spaces: park wherever you like.' },
+              { f: 'images/casa-3-puerta-peatonal.jpg', c: 'The pedestrian gate into the complex.' },
+              { f: 'images/paso-peatonal.jpg', c: 'The walkway between the blocks, once inside the complex.' }
+            ]
+          },
+          {
+            kind: 'gallery',
+            t: 'Inside the house',
+            photos: [
+              { f: 'images/salon.jpg', c: 'The living room, on the ground floor.' },
+              { f: 'images/recibidor.jpg', c: 'The hallway and the stairs up to the bedrooms.' },
+              { f: 'images/dormitorio-principal.jpg', c: 'The main bedroom, with a large double bed.' },
+              { f: 'images/dormitorio-individual.jpg', c: 'The second bedroom on the first floor.' },
+              { f: 'images/buhardilla-cama.jpg', c: 'The attic room, with a single bed.' },
+              { f: 'images/buhardilla-terraza.jpg', c: 'The attic has a terrace of its own.' },
+              { f: 'images/bano-principal.jpg', c: 'One of the bathrooms.' },
+              { f: 'images/bano-ducha.jpg', c: 'The other bathroom, with a shower.' },
+              { f: 'images/casa-4-sillon.jpg', c: 'The living room armchair: it reclines using a lever on the side.' },
+              { f: 'images/casa-5-despensa.jpg', c: 'The pantry, with the washing machine and the cool boxes.' }
+            ]
+          },
+          {
+            kind: 'gallery',
+            t: 'The terraces',
+            photos: [
+              { f: 'images/terraza-mesa.jpg', c: 'The terrace with a table, for eating outside.' },
+              { f: 'images/terraza-vistas.jpg', c: 'Another of the terraces.' },
+              { f: 'images/terraza-calle.jpg', c: 'The view from the terrace.' },
+              { f: 'images/terraza-entrada.jpg', c: 'The entrance terrace. This is where the beach floats are kept.' }
+            ]
+          },
+          {
+            kind: 'gallery',
+            t: 'The complex pool',
+            photos: [
+              { f: 'images/piscina-dia.jpg', c: 'The large communal pool. Open until 9:00 PM.' },
+              { f: 'images/piscina-tarde.jpg', c: 'The same pool late in the afternoon.' },
+              { f: 'images/parque-1.jpg', c: 'Green space nearby.' },
+              { f: 'images/parque-2.jpg', c: 'Green space nearby.' }
+            ]
+          },
+          {
             kind: 'info',
             t: 'The house and access',
             items: [
@@ -644,7 +796,22 @@ const CONTENT = {
               {
                 id: 'casa-ropa',
                 t: 'Bedding & toiletries',
-                d: 'Bed sheets, shampoo, soap, and towels are available for your convenience.'
+                d: 'Bed sheets, shampoo, soap, and towels are available for your convenience.\nIf you want to change the sheets, there is a spare set in each bedroom.'
+              },
+              {
+                id: 'casa-agua',
+                t: 'Water',
+                d: 'Tap water is not drinkable. Use bottled water for drinking and cooking; the Mercadona across the road sells it in large bottles.'
+              },
+              {
+                id: 'casa-salon',
+                t: 'The living room',
+                d: 'The armchair reclines using a lever on its side. It is the most comfortable seat in the house by some distance.\nThe curtains work with magnets, which is a little odd the first time: do not pull them, they come apart.'
+              },
+              {
+                id: 'casa-piscina',
+                t: 'Pool, beach and cool boxes',
+                d: "The complex pool is open until 9:00 PM. It opens with one of the keys on the keyring (which one is shown inside the PIN-protected block).\nOn the entrance terrace there are inflatable floats: they are not allowed in the pool, but they are great for the beach.\nIn the pantry there are two cool boxes, a large one with a smaller one inside it, plus shopping bags including insulated ones for frozen food."
               },
               {
                 id: 'casa-clima',
@@ -739,6 +906,14 @@ const CONTENT = {
             kind: 'alert',
             t: 'Note on natural pools',
             d: 'Despite being beautiful spots, NEVER swim at El Tancón, Cueva la Vaca (both in Santiago del Teide), or Charco de la Laja (San Juan de la Rambla). They are extremely "Instagrammable" but highly dangerous, even if they appear calm.'
+          },
+          {
+            kind: 'gallery',
+            t: 'The nearest beach, ten minutes on foot',
+            photos: [
+              { f: 'images/playa-bano.jpg', c: 'The beach, a short walk from the house.' },
+              { f: 'images/playa-palmeras.jpg', c: 'The seafront promenade, early in the day.' }
+            ]
           },
           {
             kind: 'places',
@@ -940,6 +1115,17 @@ const CONTENT = {
               { n: 'Puerto de la Cruz', loc: 'North of the island', d: 'Historic northern resort city featuring Lago Martiánez.', q: 'Puerto de la Cruz Tenerife' },
               { n: 'San Andrés', loc: 'Santa Cruz de Tenerife', d: 'Coastal village next to Las Teresitas beach — ideal for an ice cream after the beach.', q: 'San Andres Santa Cruz de Tenerife' },
               { n: 'Santa Cruz de Tenerife', loc: 'Island capital', d: "Capital city with highlights including Calatrava's Auditorio de Tenerife, Calle Castillo (shopping), Plaza de España with vertical gardens, dining at Mercado de Nuestra Señora de África, TEA Museum, and Las Teresitas beach.", q: 'Santa Cruz de Tenerife' }
+            ]
+          },
+          {
+            kind: 'places',
+            t: 'A day on La Gomera',
+            intro: 'Staying in the south, La Gomera is the best day trip to another island: the port of Los Cristianos is five minutes away by car and the ferry takes vehicles, which is by far the best way to do it.',
+            places: [
+              { n: 'Valle Gran Rey', loc: 'La Gomera', d: 'A relaxed, hippyish stretch of coast at the south-western tip of the island.', q: 'Valle Gran Rey La Gomera' },
+              { n: 'Parque Nacional de Garajonay', loc: 'La Gomera', d: 'Worth a walk even if it is a short one.', q: 'Parque Nacional de Garajonay La Gomera' },
+              { n: 'Mirador de Los Roques', loc: 'La Gomera', d: 'Views of the volcanic rock formations from the park road.', q: 'Mirador de Los Roques Garajonay La Gomera' },
+              { n: 'Restaurante Casa Efigenia La Montaña', loc: 'Las Hayas, La Gomera', d: 'For lunch. The watercress stew (potaje de berros) is famous and excellent.', q: 'Casa Efigenia La Montana Las Hayas La Gomera' }
             ]
           },
           {

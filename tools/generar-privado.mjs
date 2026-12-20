@@ -2,11 +2,15 @@
 /* =============================================================
    generar-privado.mjs
    -------------------------------------------------------------
-   Cifra los datos privados de la casa (dirección exacta, wifi y
-   teléfonos) con el PIN de huésped y escribe js/privado.js, que es
-   lo único que se publica. El texto en claro NUNCA se sube al
-   repositorio: vive solo en tools/privado.json, que está en
-   .gitignore.
+   Cifra con el PIN de huésped:
+     1. Los datos privados de la casa (dirección exacta, wifi,
+        teléfonos e instrucciones de acceso)  ->  js/privado.js
+     2. Las fotos sensibles (la puerta con el número, dónde están
+        las llaves…)                          ->  media/privado/*.bin
+
+   El texto y las fotos en claro NUNCA se suben al repositorio:
+   viven solo en tools/privado.json y tools/privado-media/, que
+   están en .gitignore.
 
    Uso:
      node tools/generar-privado.mjs                 (pide el PIN)
@@ -17,14 +21,18 @@
    PIN es incorrecto, el descifrado falla y no se muestra nada.
    ============================================================= */
 
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, readdir, rm } from 'node:fs/promises';
 import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
-import { dirname, join } from 'node:path';
+import { dirname, join, extname } from 'node:path';
 
 const ITERATIONS = 310000;
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..');
+const MEDIA_SRC = join(here, 'privado-media');
+const MEDIA_OUT = join(root, 'media', 'privado');
+
+const MIME = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
 
 function parseArgs () {
   const args = process.argv.slice(2);
@@ -38,6 +46,8 @@ async function askPin () {
   rl.close();
   return pin.trim();
 }
+
+const b64 = u8 => Buffer.from(u8).toString('base64');
 
 async function main () {
   let { pin } = parseArgs();
@@ -61,13 +71,11 @@ async function main () {
     console.error('Copia tools/privado.ejemplo.json a tools/privado.json y rellénalo.');
     process.exit(1);
   }
+  const data = JSON.parse(source);   // valida que el JSON es correcto
 
-  const data = JSON.parse(source);          // valida que el JSON es correcto
-  const plaintext = new TextEncoder().encode(JSON.stringify(data));
+  /* ---------- Clave derivada del PIN ---------- */
 
   const salt = crypto.getRandomValues(new Uint8Array(16));
-  const iv = crypto.getRandomValues(new Uint8Array(12));
-
   const baseKey = await crypto.subtle.importKey(
     'raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']
   );
@@ -78,35 +86,79 @@ async function main () {
     false,
     ['encrypt']
   );
-  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plaintext));
 
-  const b64 = u8 => Buffer.from(u8).toString('base64');
+  const seal = async bytes => {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, bytes));
+    const out = new Uint8Array(iv.length + ct.length);   // el IV va delante
+    out.set(iv, 0);
+    out.set(ct, iv.length);
+    return out;
+  };
+
+  /* ---------- Fotos sensibles ---------- */
+
+  await rm(MEDIA_OUT, { recursive: true, force: true });
+  let files = [];
+  try {
+    files = (await readdir(MEDIA_SRC)).filter(f => MIME[extname(f).toLowerCase()]).sort();
+  } catch { /* no hay carpeta de fotos privadas: se omite */ }
+
+  const manifest = [];
+  if (files.length) {
+    await mkdir(MEDIA_OUT, { recursive: true });
+    const captionsPath = join(MEDIA_SRC, 'pies.json');
+    let captions = {};
+    try { captions = JSON.parse(await readFile(captionsPath, 'utf8')); } catch { /* opcional */ }
+
+    for (const f of files) {
+      const bytes = new Uint8Array(await readFile(join(MEDIA_SRC, f)));
+      const sealed = await seal(bytes);
+      const name = f.replace(extname(f), '') + '.bin';
+      await writeFile(join(MEDIA_OUT, name), Buffer.from(sealed));
+      const cap = captions[f] || {};
+      manifest.push({
+        f: name,
+        type: MIME[extname(f).toLowerCase()],
+        es: cap.es || '',
+        en: cap.en || ''
+      });
+      console.log(`  media/privado/${name}  (${Math.round(sealed.length / 1024)} KB cifrados)`);
+    }
+  }
+
+  /* ---------- Datos de texto + manifiesto de fotos ---------- */
+
+  const payload = { ...data, media: manifest };
+  const sealedText = await seal(new TextEncoder().encode(JSON.stringify(payload)));
+
   const blob = {
-    v: 1,
+    v: 2,
     alg: 'AES-GCM',
     kdf: 'PBKDF2-SHA256',
     iter: ITERATIONS,
     salt: b64(salt),
-    iv: b64(iv),
-    ct: b64(ct)
+    blob: b64(sealedText)      // IV incluido al principio
   };
 
   const out = `/* =============================================================
    privado.js — Datos privados de la casa, CIFRADOS
    -------------------------------------------------------------
    Generado por tools/generar-privado.mjs. No editar a mano.
-   Solo contiene texto cifrado: la dirección exacta, el wifi y los
-   teléfonos no aparecen en claro en ningún archivo publicado.
-   Para cambiar el PIN o los datos, edita tools/privado.json y
-   vuelve a ejecutar:  node tools/generar-privado.mjs
+   Solo contiene texto cifrado: la dirección exacta, el wifi, los
+   teléfonos y las fotos de acceso no aparecen en claro en ningún
+   archivo publicado. Las fotos van en media/privado/*.bin, también
+   cifradas con la misma clave.
+   Para cambiar el PIN, los datos o las fotos, edita
+   tools/privado.json y tools/privado-media/, y vuelve a ejecutar:
+       node tools/generar-privado.mjs
    ============================================================= */
 
 const PRIVATE_BLOB = ${JSON.stringify(blob, null, 2)};
 `;
 
-  const outPath = join(root, 'js', 'privado.js');
-  await writeFile(outPath, out, 'utf8');
-  console.log('Escrito js/privado.js (' + blob.ct.length + ' caracteres de texto cifrado).');
+  await writeFile(join(root, 'js', 'privado.js'), out, 'utf8');
+  console.log(`\nEscrito js/privado.js y ${manifest.length} foto(s) cifrada(s).`);
   console.log('Recuerda: comparte el PIN solo con los huéspedes confirmados.');
 }
 

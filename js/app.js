@@ -17,6 +17,8 @@
   let lang = 'es';
   let t = null;        // atajo a CONTENT[lang]
   let privateData = null;
+  let privateKey = null;      // clave AES derivada del PIN, solo en memoria
+  const mediaCache = new Map(); // nombre de archivo -> blob URL ya descifrado
 
   /* ---------------- Utilidades ---------------- */
 
@@ -171,7 +173,9 @@
         msg.textContent = t.ui.pinWorking;
         try {
           privateData = await decryptPrivate(pin);
-          sessionStorage.setItem(PRIV_KEY, JSON.stringify(privateData));
+          // Se guarda el PIN, no los datos: al recargar se vuelve a derivar
+          // la clave, que hace falta también para las fotos cifradas.
+          try { sessionStorage.setItem(PRIV_KEY, pin); } catch (e) { /* modo privado */ }
           renderPrivateBody(container);
           container.querySelector('.private-data').focus({ preventScroll: true });
         } catch (err) {
@@ -255,10 +259,18 @@
     });
     box.appendChild(dl);
 
+    const access = accessBlock(d);
+    if (access) box.appendChild(access);
+    const photos = privatePhotos(d);
+    if (photos) box.appendChild(photos);
+
     const lock = el('button', { class: 'btn btn-quiet', type: 'button', text: t.ui.pinLock });
     lock.addEventListener('click', () => {
       privateData = null;
-      sessionStorage.removeItem(PRIV_KEY);
+      privateKey = null;
+      mediaCache.forEach(url => URL.revokeObjectURL(url));
+      mediaCache.clear();
+      try { sessionStorage.removeItem(PRIV_KEY); } catch (e) { /* ignorado */ }
       renderPrivateBody(container);
     });
     box.appendChild(lock);
@@ -266,26 +278,94 @@
     container.appendChild(box);
   }
 
+  /* ---------- Instrucciones y fotos de acceso (tras el PIN) ---------- */
+
+  function accessBlock (d) {
+    if (!d.access || !d.access.length) return null;
+    const box = el('div', { class: 'access-block' }, [
+      el('h4', { class: 'access-title', text: t.ui.accessTitle })
+    ]);
+    const ul = el('ul', { class: 'access-list' });
+    d.access.forEach(item => {
+      const text = item[lang] || item.es || item.en || '';
+      if (text) ul.appendChild(el('li', { text }));
+    });
+    box.appendChild(ul);
+    return box;
+  }
+
+  function privatePhotos (d) {
+    if (!d.media || !d.media.length) return null;
+    const box = el('div', { class: 'access-block' }, [
+      el('h4', { class: 'access-title', text: t.ui.privatePhotosTitle }),
+      el('p', { class: 'photos-status', role: 'status', 'aria-live': 'polite', text: t.ui.privatePhotosLoading })
+    ]);
+    const grid = el('div', { class: 'gallery' });
+    box.appendChild(grid);
+
+    Promise.all(d.media.map(async entry => {
+      const url = await loadPrivatePhoto(entry);
+      const caption = entry[lang] || entry.es || entry.en || '';
+      return el('figure', { class: 'shot' }, [
+        el('img', { src: url, alt: caption || t.ui.privatePhotosTitle, loading: 'lazy', decoding: 'async' }),
+        caption ? el('figcaption', { text: caption }) : null
+      ]);
+    })).then(figs => {
+      figs.forEach(f => grid.appendChild(f));
+      const status = box.querySelector('.photos-status');
+      if (status) status.remove();
+    }).catch(() => {
+      const status = box.querySelector('.photos-status');
+      if (status) {
+        status.textContent = t.ui.privatePhotosError;
+        status.classList.add('is-error');
+      }
+    });
+
+    return box;
+  }
+
+  const b64ToBytes = s => Uint8Array.from(atob(s), ch => ch.charCodeAt(0));
+
+  // Los archivos cifrados llevan el IV (12 bytes) delante del texto cifrado
+  async function openSealed (key, bytes) {
+    const iv = bytes.slice(0, 12);
+    const body = bytes.slice(12);
+    return new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, body));
+  }
+
   async function decryptPrivate (pin) {
     if (!window.crypto || !crypto.subtle) {
       throw new Error('WebCrypto no disponible (hace falta https)');
     }
     const b = PRIVATE_BLOB;
-    const bin = s => Uint8Array.from(atob(s), ch => ch.charCodeAt(0));
     const baseKey = await crypto.subtle.importKey(
       'raw', new TextEncoder().encode(pin), 'PBKDF2', false, ['deriveKey']
     );
     const key = await crypto.subtle.deriveKey(
-      { name: 'PBKDF2', salt: bin(b.salt), iterations: b.iter, hash: 'SHA-256' },
+      { name: 'PBKDF2', salt: b64ToBytes(b.salt), iterations: b.iter, hash: 'SHA-256' },
       baseKey,
       { name: 'AES-GCM', length: 256 },
       false,
       ['decrypt']
     );
-    const plain = await crypto.subtle.decrypt(
-      { name: 'AES-GCM', iv: bin(b.iv) }, key, bin(b.ct)
-    );
-    return JSON.parse(new TextDecoder().decode(plain));
+    const plain = await openSealed(key, b64ToBytes(b.blob));
+    const data = JSON.parse(new TextDecoder().decode(plain));
+    privateKey = key;              // se guarda para descifrar también las fotos
+    return data;
+  }
+
+  // Descarga una foto cifrada y devuelve una URL de blob utilizable en <img>
+  async function loadPrivatePhoto (entry) {
+    if (mediaCache.has(entry.f)) return mediaCache.get(entry.f);
+    if (!privateKey) throw new Error('sin clave');
+    const res = await fetch('media/privado/' + entry.f, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const bytes = new Uint8Array(await res.arrayBuffer());
+    const plain = await openSealed(privateKey, bytes);
+    const url = URL.createObjectURL(new Blob([plain], { type: entry.type || 'image/jpeg' }));
+    mediaCache.set(entry.f, url);
+    return url;
   }
 
   async function copyWifi (button) {
@@ -371,6 +451,38 @@
 
       case 'private':
         return privateBlock();
+
+      case 'video': {
+        const box = el('div', { class: 'group group-video' });
+        if (group.t) box.appendChild(el('h3', { class: 'group-title', text: group.t }));
+        if (group.d) box.appendChild(el('p', { class: 'group-intro', text: group.d }));
+        const video = el('video', {
+          class: 'video',
+          controls: 'controls',
+          preload: 'none',
+          playsinline: 'playsinline',
+          poster: group.poster || null
+        }, [
+          el('source', { src: group.src, type: 'video/mp4' })
+        ]);
+        video.appendChild(document.createTextNode(t.ui.videoFallback));
+        box.appendChild(video);
+        return box;
+      }
+
+      case 'gallery': {
+        const box = el('div', { class: 'group group-gallery' });
+        if (group.t) box.appendChild(el('h3', { class: 'group-title', text: group.t }));
+        const grid = el('div', { class: 'gallery' });
+        (group.photos || []).forEach(p => {
+          grid.appendChild(el('figure', { class: 'shot' }, [
+            el('img', { src: p.f, alt: p.c || '', loading: 'lazy', decoding: 'async' }),
+            p.c ? el('figcaption', { text: p.c }) : null
+          ]));
+        });
+        box.appendChild(grid);
+        return box;
+      }
 
       case 'info': {
         const box = el('div', { class: 'group group-info' }, [
@@ -584,14 +696,25 @@
 
   /* ---------------- Arranque ---------------- */
 
-  function init () {
-    // Si el huésped ya introdujo el PIN en esta sesión, se recupera
+  // Si el huésped ya introdujo el PIN en esta pestaña, se vuelve a derivar
+  // la clave a partir de él (hace falta también para las fotos cifradas).
+  async function restoreSession () {
+    let pin = null;
+    try { pin = sessionStorage.getItem(PRIV_KEY); } catch (err) { return; }
+    if (!pin) return;
     try {
-      const cached = sessionStorage.getItem(PRIV_KEY);
-      if (cached) privateData = JSON.parse(cached);
-    } catch (err) { privateData = null; }
+      privateData = await decryptPrivate(pin);
+      const body = $('#private-body');
+      if (body) renderPrivateBody(body);
+    } catch (err) {
+      privateData = null;
+      try { sessionStorage.removeItem(PRIV_KEY); } catch (e) { /* ignorado */ }
+    }
+  }
 
+  function init () {
     setLang(detectLang(), false);
+    restoreSession();
 
     $$('.lang-btn').forEach(b => {
       b.addEventListener('click', () => setLang(b.dataset.lang, true));

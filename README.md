@@ -17,6 +17,8 @@ GitHub Pages la sirve tal cual.
 |---|---|
 | Cambiar cualquier texto de la guía | `js/content.js` |
 | Cambiar el PIN, el wifi o los teléfonos | `tools/privado.json` + un comando |
+| Cambiar las fotos protegidas con el PIN | `tools/privado-media/` + el mismo comando |
+| Añadir fotos a la galería pública | subir a `images/` y añadirlas en `js/content.js` |
 | Poner la foto de la piscina | subir `images/hero.jpg` |
 | Cambiar colores o tipografías | `css/styles.css` (las variables de arriba del todo) |
 
@@ -104,7 +106,7 @@ Por eso **no basta con cambiar una constante**: hay que volver a cifrar.
 4. Sube el cambio:
 
    ```bash
-   git add js/privado.js && git commit -m "Nuevo PIN de huéspedes" && git push
+   git add js/privado.js media/privado && git commit -m "Nuevo PIN de huéspedes" && git push
    ```
 
 5. Comparte el PIN nuevo solo con los huéspedes confirmados.
