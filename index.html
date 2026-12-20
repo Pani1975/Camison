@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casa El Camisón · Guía para huéspedes · Playa de las Américas, Tenerife</title>
+<meta id="meta-description" name="description" content="Guía de la casa El Camisón, de los alrededores y de Tenerife: playas, restaurantes, senderos, miradores y todo lo necesario para la estancia. Guide to El Camisón house and Tenerife.">
+<meta name="theme-color" content="#0E7C86">
+<meta name="color-scheme" content="light">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Casa El Camisón · Playa de las Américas, Tenerife">
+<meta property="og:description" content="Guía para huéspedes: la casa, servicios cercanos, playas, dónde comer, senderos y miradores. Guest guide in Spanish and English.">
+<meta property="og:image" content="images/hero.jpg">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#content">Saltar al contenido · Skip to content</a>
+
+<header class="topbar">
+  <span class="brand" id="brand">Casa El Camisón</span>
+
+  <nav class="nav-desktop" id="nav-desktop" aria-label="Secciones"></nav>
+
+  <div class="lang-group" id="lang-group" role="group" aria-label="Idioma">
+    <button class="lang-btn" type="button" data-lang="es" aria-pressed="true">ES</button>
+    <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+
+  <button class="icon-btn menu-btn" id="menu-toggle" type="button"
+          aria-label="Menú" aria-expanded="false" aria-controls="drawer">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor"
+            stroke-width="1.9" stroke-linecap="round"/>
+    </svg>
+  </button>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menú">
+    <div class="drawer-head">
+      <p class="drawer-title">Casa El Camisón</p>
+      <button class="icon-btn" id="drawer-close" type="button" aria-label="Cerrar menú">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor"
+                stroke-width="1.9" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <nav id="nav-drawer-links" aria-label="Secciones"></nav>
+  </div>
+</div>
+
+<section class="hero" id="hero">
+  <div class="hero-inner">
+    <h1 id="hero-title">Casa El Camisón</h1>
+    <p class="hero-subtitle" id="hero-subtitle">Playa de las Américas · Tenerife</p>
+  </div>
+</section>
+
+<div class="searchbar">
+  <label class="visually-hidden" id="search-label" for="search">Buscar en la guía</label>
+  <div class="search-wrap">
+    <input id="search" type="search" autocomplete="off" spellcheck="false"
+           placeholder="Buscar playa, restaurante, sendero…" aria-label="Buscar en la guía">
+    <button class="search-clear" id="search-clear" type="button" aria-label="Borrar búsqueda" hidden>&times;</button>
+  </div>
+  <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+</div>
+
+<main id="content"></main>
+
+<p class="print-note" id="print-note">Guía de la casa El Camisón · Playa de las Américas, Tenerife</p>
+
+<footer class="site-footer">
+  <span>Casa El Camisón · Playa de las Américas, Arona · Tenerife</span>
+  <button class="btn btn-quiet print-hide" id="print-btn" type="button">Imprimir guía</button>
+</footer>
+
+<div class="modal" id="qr-modal" hidden>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+    <h2 id="qr-title">Conectarse al WiFi</h2>
+    <canvas id="qr-canvas" width="260" height="260"></canvas>
+    <p class="modal-help" id="qr-help">Escanea el código con la cámara del móvil.</p>
+    <button class="btn btn-primary" id="qr-close" type="button">Cerrar</button>
+  </div>
+</div>
+
+<button class="top-btn" id="top-btn" type="button" aria-label="Volver arriba">&uarr;</button>
+
+<script src="js/content.js"></script>
+<script src="js/privado.js"></script>
+<script src="js/qr.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

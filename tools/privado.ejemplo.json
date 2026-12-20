@@ -1,0 +1,12 @@
+{
+  "address": "Calle de ejemplo, Residencial Ejemplo, B0, Nº 0 — Localidad, Municipio",
+  "wifi": {
+    "ssid": "NOMBRE_DE_LA_RED",
+    "password": "contrasena-del-wifi",
+    "security": "WPA"
+  },
+  "contacts": [
+    { "name": "Nombre", "display": "600 000 000", "tel": "+34600000000", "whatsapp": "34600000000" },
+    { "name": "Otro nombre", "display": "+34 600 00 00 00", "tel": "+34600000000", "whatsapp": "34600000000" }
+  ]
+}

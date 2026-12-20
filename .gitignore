@@ -1,0 +1,9 @@
+# Datos privados en claro: NUNCA se suben al repositorio.
+# Solo se publica js/privado.js, que lleva el texto ya cifrado.
+tools/privado.json
+
+# Basura habitual
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

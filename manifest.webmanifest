@@ -1,0 +1,21 @@
+{
+  "name": "Casa El Camisón — Guía para huéspedes",
+  "short_name": "El Camisón",
+  "description": "Guía de la casa El Camisón, de los alrededores y de Tenerife (ES/EN).",
+  "lang": "es",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F7F3EA",
+  "theme_color": "#0E7C86",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
