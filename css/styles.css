@@ -296,11 +296,64 @@ a { color: var(--turquesa-osc); }
   min-height: 1em;
 }
 
+/* ---------------- Barra de pestañas (móvil) ---------------- */
+
+.tabbar {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 45;
+  display: flex;
+  background: rgba(247, 243, 234, .97);
+  backdrop-filter: saturate(160%) blur(10px);
+  border-top: 1px solid var(--borde);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.tab {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 2px;
+  border: 0;
+  border-top: 3px solid transparent;
+  background: transparent;
+  font: inherit;
+  font-size: .78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  color: var(--texto-suave);
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tab.is-active {
+  color: var(--turquesa-osc);
+  border-top-color: var(--coral);
+  background: var(--blanco);
+}
+
 /* ---------------- Estructura ---------------- */
 
-main { max-width: var(--ancho); margin: 0 auto; padding: 4px 12px 64px; }
+main { max-width: var(--ancho); margin: 0 auto; padding: 4px 12px 24px; }
 
-.section { padding-top: 26px; scroll-margin-top: calc(var(--alto-cabecera) + 74px); }
+/* Hueco inferior para que la barra de pestañas no tape el pie */
+body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+
+/* Cada sección es una pestaña: solo se ve la activa. Al buscar se
+   muestran todas, porque el buscador recorre la guía entera. */
+.section { display: none; padding-top: 22px; scroll-margin-top: calc(var(--alto-cabecera) + 74px); }
+.section.is-active { display: block; }
+body.is-searching .section { display: block; }
+.section[hidden] { display: none !important; }
+
+.hero.is-hidden { display: none; }
 
 .section-title {
   font-family: var(--fuente-titulo);
@@ -626,16 +679,18 @@ main { max-width: var(--ancho); margin: 0 auto; padding: 4px 12px 64px; }
   box-shadow: var(--sombra);
 }
 
+/* Con los atributos width/height del HTML, el navegador ya reserva la
+   altura exacta antes de descargar la foto: no hay saltos de maquetación
+   ni fotos recortadas (varias llevan una marca dibujada encima). */
 .shot img {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 62vh;
-  /* contain, no cover: varias fotos llevan una marca dibujada encima
-     y recortarlas se cargaría justo lo que hay que ver */
-  object-fit: contain;
   background: var(--arena-2);
 }
+
+/* Las fotos protegidas llegan descifradas, sin dimensiones previas */
+.access-block .shot img { max-height: 62vh; object-fit: contain; }
 
 .shot figcaption {
   padding: 10px 12px;
@@ -648,6 +703,8 @@ main { max-width: var(--ancho); margin: 0 auto; padding: 4px 12px 64px; }
   display: block;
   width: 100%;
   height: auto;
+  /* reserva el hueco antes de cargar el poster, como las fotos */
+  aspect-ratio: 16 / 9;
   border: 1px solid var(--borde);
   border-radius: var(--radio);
   background: var(--azul);
@@ -733,7 +790,7 @@ main { max-width: var(--ancho); margin: 0 auto; padding: 4px 12px 64px; }
 .top-btn {
   position: fixed;
   right: 14px;
-  bottom: 14px;
+  bottom: calc(66px + env(safe-area-inset-bottom, 0px));
   z-index: 35;
   min-width: var(--tap);
   min-height: var(--tap);
@@ -767,6 +824,10 @@ main { max-width: var(--ancho); margin: 0 auto; padding: 4px 12px 64px; }
 @media (min-width: 1000px) {
   :root { --alto-cabecera: 64px; }
   .menu-btn { display: none; }
+  /* En escritorio las pestañas son la barra superior */
+  .tabbar { display: none; }
+  body { padding-bottom: 0; }
+  .top-btn { bottom: 14px; }
   .nav-desktop {
     display: flex;
     flex-wrap: wrap;
@@ -793,12 +854,17 @@ main { max-width: var(--ancho); margin: 0 auto; padding: 4px 12px 64px; }
 @media print {
   :root { --sombra: none; --sombra-alta: none; }
 
-  .topbar, .searchbar, .drawer, .modal, .top-btn,
+  .topbar, .searchbar, .drawer, .modal, .top-btn, .tabbar,
   .card-actions, .quick-actions, .quick-grid,
   .pin-form, .skip-link, .site-footer .print-hide,
   .group-video, .photos-status {
     display: none !important;
   }
+
+  /* Al imprimir se vuelca la guía entera, no solo la pestaña abierta */
+  .section, .section[hidden] { display: block !important; }
+  .hero.is-hidden { display: block !important; }
+  main, body { padding-bottom: 0 !important; }
 
   /* Las fotos se imprimen pequeñas, de dos en dos */
   .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 6pt; }

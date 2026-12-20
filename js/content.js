@@ -88,7 +88,8 @@ const CONTENT = {
       privatePhotosTitle: 'Fotos de acceso',
       privatePhotosLoading: 'Descifrando las fotos…',
       privatePhotosError: 'No se pudieron cargar las fotos.',
-      photoHidden: 'Foto protegida con el PIN'
+      photoHidden: 'Foto protegida con el PIN',
+      tabMore: 'Más'
     },
 
     navExtra: [{ id: 'atardeceres', nav: 'Atardeceres' }],
@@ -135,46 +136,46 @@ const CONTENT = {
             kind: 'gallery',
             t: 'Para no perderse al llegar',
             photos: [
-              { f: 'images/casa-1-barrera.jpg', c: 'La barrera del aparcamiento privado del residencial. Se abre con el mando.' },
-              { f: 'images/casa-2-aparcamiento.jpg', c: 'La zona de aparcamiento. No hay plaza asignada: se aparca donde se quiera.' },
-              { f: 'images/casa-3-puerta-peatonal.jpg', c: 'La puerta peatonal de entrada al complejo.' },
-              { f: 'images/paso-peatonal.jpg', c: 'El paso entre los bloques, ya dentro de la urbanización.' }
+              { f: 'images/casa-1-barrera.jpg', w: 1400, h: 645, c: 'La barrera del aparcamiento privado del residencial. Se abre con el mando.' },
+              { f: 'images/casa-2-aparcamiento.jpg', w: 1400, h: 645, c: 'La zona de aparcamiento. No hay plaza asignada: se aparca donde se quiera.' },
+              { f: 'images/casa-3-puerta-peatonal.jpg', w: 1400, h: 645, c: 'La puerta peatonal de entrada al complejo.' },
+              { f: 'images/paso-peatonal.jpg', w: 1076, h: 1917, c: 'El paso entre los bloques, ya dentro de la urbanización.' }
             ]
           },
           {
             kind: 'gallery',
             t: 'La casa por dentro',
             photos: [
-              { f: 'images/salon.jpg', c: 'El salón, en la planta baja.' },
-              { f: 'images/recibidor.jpg', c: 'El recibidor y la escalera que sube a las habitaciones.' },
-              { f: 'images/dormitorio-principal.jpg', c: 'La habitación principal, con cama de matrimonio grande.' },
-              { f: 'images/dormitorio-individual.jpg', c: 'La segunda habitación de la primera planta.' },
-              { f: 'images/buhardilla-cama.jpg', c: 'La buhardilla, con una cama individual.' },
-              { f: 'images/buhardilla-terraza.jpg', c: 'La buhardilla tiene su propia terraza.' },
-              { f: 'images/bano-principal.jpg', c: 'Uno de los baños.' },
-              { f: 'images/bano-ducha.jpg', c: 'El otro baño, con ducha.' },
-              { f: 'images/casa-4-sillon.jpg', c: 'El sillón del salón: se abre con una palanca lateral.' },
-              { f: 'images/casa-5-despensa.jpg', c: 'La despensa, con la lavadora y las neveras portátiles.' }
+              { f: 'images/salon.jpg', w: 1076, h: 806, c: 'El salón, en la planta baja.' },
+              { f: 'images/recibidor.jpg', w: 883, h: 495, c: 'El recibidor y la escalera que sube a las habitaciones.' },
+              { f: 'images/dormitorio-principal.jpg', w: 1076, h: 716, c: 'La habitación principal, con cama de matrimonio grande.' },
+              { f: 'images/dormitorio-individual.jpg', w: 1076, h: 806, c: 'La segunda habitación de la primera planta.' },
+              { f: 'images/buhardilla-cama.jpg', w: 884, h: 471, c: 'La buhardilla, con una cama individual.' },
+              { f: 'images/buhardilla-terraza.jpg', w: 883, h: 495, c: 'La buhardilla tiene su propia terraza.' },
+              { f: 'images/bano-principal.jpg', w: 1076, h: 806, c: 'Uno de los baños.' },
+              { f: 'images/bano-ducha.jpg', w: 1076, h: 1436, c: 'El otro baño, con ducha.' },
+              { f: 'images/casa-4-sillon.jpg', w: 1159, h: 2576, c: 'El sillón del salón: se abre con una palanca lateral.' },
+              { f: 'images/casa-5-despensa.jpg', w: 720, h: 1600, c: 'La despensa, con la lavadora y las neveras portátiles.' }
             ]
           },
           {
             kind: 'gallery',
             t: 'Las terrazas',
             photos: [
-              { f: 'images/terraza-mesa.jpg', c: 'La terraza con mesa, para comer fuera.' },
-              { f: 'images/terraza-vistas.jpg', c: 'Otra de las terrazas.' },
-              { f: 'images/terraza-calle.jpg', c: 'Vistas desde la terraza.' },
-              { f: 'images/terraza-entrada.jpg', c: 'La terraza de la entrada. Aquí están los flotadores para la playa.' }
+              { f: 'images/terraza-mesa.jpg', w: 883, h: 496, c: 'La terraza con mesa, para comer fuera.' },
+              { f: 'images/terraza-vistas.jpg', w: 1075, h: 604, c: 'Otra de las terrazas.' },
+              { f: 'images/terraza-calle.jpg', w: 883, h: 495, c: 'Vistas desde la terraza.' },
+              { f: 'images/terraza-entrada.jpg', w: 1076, h: 603, c: 'La terraza de la entrada. Aquí están los flotadores para la playa.' }
             ]
           },
           {
             kind: 'gallery',
             t: 'La piscina de la urbanización',
             photos: [
-              { f: 'images/piscina-dia.jpg', c: 'La piscina grande, de uso comunitario. Abierta hasta las 21:00.' },
-              { f: 'images/piscina-tarde.jpg', c: 'La misma piscina a última hora de la tarde.' },
-              { f: 'images/parque-1.jpg', c: 'Zona verde de los alrededores.' },
-              { f: 'images/parque-2.jpg', c: 'Zona verde de los alrededores.' }
+              { f: 'images/piscina-dia.jpg', w: 1076, h: 712, c: 'La piscina grande, de uso comunitario. Abierta hasta las 21:00.' },
+              { f: 'images/piscina-tarde.jpg', w: 1076, h: 716, c: 'La misma piscina a última hora de la tarde.' },
+              { f: 'images/parque-1.jpg', w: 1076, h: 806, c: 'Zona verde de los alrededores.' },
+              { f: 'images/parque-2.jpg', w: 1076, h: 701, c: 'Zona verde de los alrededores.' }
             ]
           },
           {
@@ -319,8 +320,8 @@ const CONTENT = {
             kind: 'gallery',
             t: 'La playa más cercana, a diez minutos andando',
             photos: [
-              { f: 'images/playa-bano.jpg', c: 'La playa a un paseo de la casa.' },
-              { f: 'images/playa-palmeras.jpg', c: 'El paseo marítimo, temprano.' }
+              { f: 'images/playa-bano.jpg', w: 1075, h: 604, c: 'La playa a un paseo de la casa.' },
+              { f: 'images/playa-palmeras.jpg', w: 1076, h: 711, c: 'El paseo marítimo, temprano.' }
             ]
           },
           {
@@ -680,7 +681,8 @@ const CONTENT = {
       privatePhotosTitle: 'Access photos',
       privatePhotosLoading: 'Decrypting the photos…',
       privatePhotosError: 'The photos could not be loaded.',
-      photoHidden: 'Photo protected by the PIN'
+      photoHidden: 'Photo protected by the PIN',
+      tabMore: 'More'
     },
 
     navExtra: [{ id: 'atardeceres', nav: 'Sunsets' }],
@@ -727,46 +729,46 @@ const CONTENT = {
             kind: 'gallery',
             t: 'So you find everything on arrival',
             photos: [
-              { f: 'images/casa-1-barrera.jpg', c: "The barrier to the complex's private car park. It opens with the remote control." },
-              { f: 'images/casa-2-aparcamiento.jpg', c: 'The parking area. There are no assigned spaces: park wherever you like.' },
-              { f: 'images/casa-3-puerta-peatonal.jpg', c: 'The pedestrian gate into the complex.' },
-              { f: 'images/paso-peatonal.jpg', c: 'The walkway between the blocks, once inside the complex.' }
+              { f: 'images/casa-1-barrera.jpg', w: 1400, h: 645, c: "The barrier to the complex's private car park. It opens with the remote control." },
+              { f: 'images/casa-2-aparcamiento.jpg', w: 1400, h: 645, c: 'The parking area. There are no assigned spaces: park wherever you like.' },
+              { f: 'images/casa-3-puerta-peatonal.jpg', w: 1400, h: 645, c: 'The pedestrian gate into the complex.' },
+              { f: 'images/paso-peatonal.jpg', w: 1076, h: 1917, c: 'The walkway between the blocks, once inside the complex.' }
             ]
           },
           {
             kind: 'gallery',
             t: 'Inside the house',
             photos: [
-              { f: 'images/salon.jpg', c: 'The living room, on the ground floor.' },
-              { f: 'images/recibidor.jpg', c: 'The hallway and the stairs up to the bedrooms.' },
-              { f: 'images/dormitorio-principal.jpg', c: 'The main bedroom, with a large double bed.' },
-              { f: 'images/dormitorio-individual.jpg', c: 'The second bedroom on the first floor.' },
-              { f: 'images/buhardilla-cama.jpg', c: 'The attic room, with a single bed.' },
-              { f: 'images/buhardilla-terraza.jpg', c: 'The attic has a terrace of its own.' },
-              { f: 'images/bano-principal.jpg', c: 'One of the bathrooms.' },
-              { f: 'images/bano-ducha.jpg', c: 'The other bathroom, with a shower.' },
-              { f: 'images/casa-4-sillon.jpg', c: 'The living room armchair: it reclines using a lever on the side.' },
-              { f: 'images/casa-5-despensa.jpg', c: 'The pantry, with the washing machine and the cool boxes.' }
+              { f: 'images/salon.jpg', w: 1076, h: 806, c: 'The living room, on the ground floor.' },
+              { f: 'images/recibidor.jpg', w: 883, h: 495, c: 'The hallway and the stairs up to the bedrooms.' },
+              { f: 'images/dormitorio-principal.jpg', w: 1076, h: 716, c: 'The main bedroom, with a large double bed.' },
+              { f: 'images/dormitorio-individual.jpg', w: 1076, h: 806, c: 'The second bedroom on the first floor.' },
+              { f: 'images/buhardilla-cama.jpg', w: 884, h: 471, c: 'The attic room, with a single bed.' },
+              { f: 'images/buhardilla-terraza.jpg', w: 883, h: 495, c: 'The attic has a terrace of its own.' },
+              { f: 'images/bano-principal.jpg', w: 1076, h: 806, c: 'One of the bathrooms.' },
+              { f: 'images/bano-ducha.jpg', w: 1076, h: 1436, c: 'The other bathroom, with a shower.' },
+              { f: 'images/casa-4-sillon.jpg', w: 1159, h: 2576, c: 'The living room armchair: it reclines using a lever on the side.' },
+              { f: 'images/casa-5-despensa.jpg', w: 720, h: 1600, c: 'The pantry, with the washing machine and the cool boxes.' }
             ]
           },
           {
             kind: 'gallery',
             t: 'The terraces',
             photos: [
-              { f: 'images/terraza-mesa.jpg', c: 'The terrace with a table, for eating outside.' },
-              { f: 'images/terraza-vistas.jpg', c: 'Another of the terraces.' },
-              { f: 'images/terraza-calle.jpg', c: 'The view from the terrace.' },
-              { f: 'images/terraza-entrada.jpg', c: 'The entrance terrace. This is where the beach floats are kept.' }
+              { f: 'images/terraza-mesa.jpg', w: 883, h: 496, c: 'The terrace with a table, for eating outside.' },
+              { f: 'images/terraza-vistas.jpg', w: 1075, h: 604, c: 'Another of the terraces.' },
+              { f: 'images/terraza-calle.jpg', w: 883, h: 495, c: 'The view from the terrace.' },
+              { f: 'images/terraza-entrada.jpg', w: 1076, h: 603, c: 'The entrance terrace. This is where the beach floats are kept.' }
             ]
           },
           {
             kind: 'gallery',
             t: 'The complex pool',
             photos: [
-              { f: 'images/piscina-dia.jpg', c: 'The large communal pool. Open until 9:00 PM.' },
-              { f: 'images/piscina-tarde.jpg', c: 'The same pool late in the afternoon.' },
-              { f: 'images/parque-1.jpg', c: 'Green space nearby.' },
-              { f: 'images/parque-2.jpg', c: 'Green space nearby.' }
+              { f: 'images/piscina-dia.jpg', w: 1076, h: 712, c: 'The large communal pool. Open until 9:00 PM.' },
+              { f: 'images/piscina-tarde.jpg', w: 1076, h: 716, c: 'The same pool late in the afternoon.' },
+              { f: 'images/parque-1.jpg', w: 1076, h: 806, c: 'Green space nearby.' },
+              { f: 'images/parque-2.jpg', w: 1076, h: 701, c: 'Green space nearby.' }
             ]
           },
           {
@@ -911,8 +913,8 @@ const CONTENT = {
             kind: 'gallery',
             t: 'The nearest beach, ten minutes on foot',
             photos: [
-              { f: 'images/playa-bano.jpg', c: 'The beach, a short walk from the house.' },
-              { f: 'images/playa-palmeras.jpg', c: 'The seafront promenade, early in the day.' }
+              { f: 'images/playa-bano.jpg', w: 1075, h: 604, c: 'The beach, a short walk from the house.' },
+              { f: 'images/playa-palmeras.jpg', w: 1076, h: 711, c: 'The seafront promenade, early in the day.' }
             ]
           },
           {

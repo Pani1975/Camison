@@ -18,6 +18,7 @@
   let t = null;        // atajo a CONTENT[lang]
   let privateData = null;
   let privateKey = null;      // clave AES derivada del PIN, solo en memoria
+  let activeSection = 'inicio';
   const mediaCache = new Map(); // nombre de archivo -> blob URL ya descifrado
 
   /* ---------------- Utilidades ---------------- */
@@ -476,7 +477,17 @@
         const grid = el('div', { class: 'gallery' });
         (group.photos || []).forEach(p => {
           grid.appendChild(el('figure', { class: 'shot' }, [
-            el('img', { src: p.f, alt: p.c || '', loading: 'lazy', decoding: 'async' }),
+            // width/height reservan el hueco antes de que cargue la foto:
+            // sin eso, las imágenes en diferido empujan el contenido y
+            // los enlaces a un apartado concreto se quedan cortos
+            el('img', {
+              src: p.f,
+              alt: p.c || '',
+              width: p.w || null,
+              height: p.h || null,
+              loading: 'lazy',
+              decoding: 'async'
+            }),
             p.c ? el('figcaption', { text: p.c }) : null
           ]));
         });
@@ -553,13 +564,18 @@
     });
   }
 
-  function renderNav () {
+  function navItems () {
     const items = t.sections.map(s => ({ id: s.id, nav: s.nav }));
     // Enlace extra a los atardeceres, que viven dentro de «Pueblos»
     (t.navExtra || []).forEach(extra => {
       const idx = items.findIndex(i => i.id === 'pueblos');
       items.splice(idx >= 0 ? idx + 1 : items.length, 0, extra);
     });
+    return items;
+  }
+
+  function renderNav () {
+    const items = navItems();
 
     ['#nav-desktop', '#nav-drawer-links'].forEach(sel => {
       const nav = $(sel);
@@ -573,6 +589,93 @@
         }));
       });
     });
+
+    renderTabbar();
+  }
+
+  /* ---------------- Pestañas ---------------- */
+
+  // Las cuatro secciones que más se consultan ocupan la barra inferior;
+  // el resto vive detrás del botón «Más», que abre el menú completo.
+  const TAB_IDS = ['inicio', 'casa', 'comer', 'playas'];
+
+  function renderTabbar () {
+    const bar = $('#tabbar');
+    bar.textContent = '';
+    TAB_IDS.forEach(id => {
+      const section = t.sections.find(s => s.id === id);
+      if (!section) return;
+      bar.appendChild(el('a', {
+        class: 'tab',
+        href: '#' + id,
+        'data-target': id,
+        text: section.nav
+      }));
+    });
+    const more = el('button', {
+      class: 'tab tab-more',
+      type: 'button',
+      'aria-controls': 'drawer',
+      'aria-expanded': 'false',
+      text: t.ui.tabMore
+    });
+    more.addEventListener('click', openDrawer);
+    bar.appendChild(more);
+  }
+
+  // Muestra una sección y oculta las demás
+  function showSection (id, scroll) {
+    const sections = $$('.section');
+    if (!sections.length) return;
+    let target = sections.find(s => s.id === id) || sections[0];
+    activeSection = target.id;
+
+    sections.forEach(s => s.classList.toggle('is-active', s === target));
+    $('#hero').classList.toggle('is-hidden', activeSection !== 'inicio');
+
+    // Estado activo en las tres navegaciones
+    $$('.nav-link').forEach(l => {
+      const on = l.dataset.target === activeSection;
+      l.classList.toggle('is-active', on);
+      if (on) l.setAttribute('aria-current', 'page');
+      else l.removeAttribute('aria-current');
+    });
+    const inBar = TAB_IDS.indexOf(activeSection) !== -1;
+    $$('.tab').forEach(b => {
+      const on = b.classList.contains('tab-more')
+        ? !inBar
+        : b.dataset.target === activeSection;
+      b.classList.toggle('is-active', on);
+      if (on && !b.classList.contains('tab-more')) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    });
+
+    if (scroll !== false) window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  // Lleva a un ancla cualquiera: abre la pestaña que la contiene y baja a ella
+  function goTo (id, fromHash) {
+    if (!id) { showSection(TAB_IDS[0]); return; }
+    const node = document.getElementById(id);
+    if (!node) { showSection(id); return; }
+    const section = node.closest('.section');
+    if (!section) { showSection(activeSection, false); return; }
+
+    const isSectionItself = node === section;
+    showSection(section.id, isSectionItself);
+    if (!isSectionItself) {
+      // el acordeón de destino se abre solo, para no dejar al huésped
+      // mirando un título cerrado
+      if (node.tagName === 'DETAILS') node.open = true;
+      // 'instant': cambiar de pestaña y animar 9.000 px seria una espera
+      // de varios segundos; el salto tiene que ser inmediato
+      requestAnimationFrame(() => node.scrollIntoView({ block: 'start', behavior: 'instant' }));
+    }
+  }
+
+  function handleHash () {
+    const id = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+    goTo(id, true);
   }
 
   function renderChrome () {
@@ -642,27 +745,17 @@
     status.textContent = hits ? t.ui.searchResults(hits) : t.ui.searchNone;
   }
 
-  /* ---------------- Navegación activa ---------------- */
-
-  function setupScrollSpy () {
-    const links = $$('.nav-link');
-    if (!('IntersectionObserver' in window)) return;
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const id = entry.target.id;
-        links.forEach(l => l.classList.toggle('is-active', l.dataset.target === id));
-      });
-    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
-    $$('.section').forEach(s => observer.observe(s));
-  }
-
   /* ---------------- Cajón de navegación ---------------- */
 
-  function openDrawer () {
+  let drawerOpener = null;
+
+  function openDrawer (ev) {
+    drawerOpener = (ev && ev.currentTarget) || $('#menu-toggle');
     $('#drawer').hidden = false;
     document.body.classList.add('no-scroll');
     $('#menu-toggle').setAttribute('aria-expanded', 'true');
+    const more = $('.tab-more');
+    if (more) more.setAttribute('aria-expanded', 'true');
     $('#drawer-close').focus();
   }
 
@@ -670,7 +763,10 @@
     $('#drawer').hidden = true;
     document.body.classList.remove('no-scroll');
     $('#menu-toggle').setAttribute('aria-expanded', 'false');
-    $('#menu-toggle').focus();
+    const more = $('.tab-more');
+    if (more) more.setAttribute('aria-expanded', 'false');
+    const back = drawerOpener && document.contains(drawerOpener) ? drawerOpener : $('#menu-toggle');
+    if (back && back.offsetParent !== null) back.focus();
   }
 
   /* ---------------- Idioma ---------------- */
@@ -690,7 +786,7 @@
     renderChrome();
     renderNav();
     renderContent();
-    setupScrollSpy();
+    showSection(activeSection, false);
     runSearch();
   }
 
@@ -750,6 +846,11 @@
     window.addEventListener('scroll', () => {
       $('#top-btn').classList.toggle('is-visible', window.scrollY > 600);
     }, { passive: true });
+
+    // Las pestañas van por el hash, así que los enlaces compartidos
+    // («…/#comer») abren directamente su sección, y atrás/adelante funcionan
+    window.addEventListener('hashchange', handleHash);
+    if (location.hash) handleHash();
 
     // Si la foto principal no existe, se queda el degradado de fondo
     const hero = $('#hero');
