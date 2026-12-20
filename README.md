@@ -7,7 +7,7 @@ cercanos, playas, restaurantes, senderos, miradores y atardeceres.
 Es una web estática: HTML, CSS y JavaScript sin frameworks ni compilación.
 GitHub Pages la sirve tal cual.
 
-**Dirección pública:** https://pani1975.github.io/guia-casa-el-camison/
+**Dirección pública:** https://pani1975.github.io/Camison/
 
 ---
 
