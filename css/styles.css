@@ -812,7 +812,7 @@ body.is-searching .section { display: block; }
 @media (min-width: 720px) {
   body { font-size: 17px; }
   .cards { grid-template-columns: repeat(2, 1fr); }
-  .quick-grid { grid-template-columns: repeat(2, 1fr); }
+  .quick-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
   .gallery { grid-template-columns: repeat(2, 1fr); }
   .video { max-height: 70vh; }
   main { padding: 8px 24px 80px; }
@@ -846,7 +846,7 @@ body.is-searching .section { display: block; }
   .nav-desktop .nav-link:hover { background: var(--arena-2); color: var(--azul); }
   .nav-desktop .nav-link.is-active { background: var(--turquesa); color: var(--blanco); }
   .cards { grid-template-columns: repeat(3, 1fr); }
-  .quick-grid { grid-template-columns: repeat(4, 1fr); }
+  .quick-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 }
 
 /* ---------------- Impresión ---------------- */

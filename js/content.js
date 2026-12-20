@@ -107,7 +107,7 @@ const CONTENT = {
             t: 'Acceso rápido',
             items: [
               { icon: 'wifi', t: 'WiFi', d: 'Red y contraseña (con PIN)', href: '#casa-privado' },
-              { icon: 'phone', t: 'Contacto', d: 'Teléfonos de David y Janok', href: '#casa-privado' },
+              { icon: 'phone', t: 'Contacto', d: 'Teléfonos (con PIN)', href: '#casa-privado' },
               { icon: 'pin', t: 'Cómo llegar', d: 'Dirección y acceso a la urbanización', href: '#casa-acceso' },
               { icon: 'rules', t: 'Normas', d: 'Lo básico de la casa', href: '#casa-normas' }
             ]
@@ -700,7 +700,7 @@ const CONTENT = {
             t: 'Quick access',
             items: [
               { icon: 'wifi', t: 'Wi-Fi', d: 'Network and password (PIN required)', href: '#casa-privado' },
-              { icon: 'phone', t: 'Contact', d: "David and Janok's phone numbers", href: '#casa-privado' },
+              { icon: 'phone', t: 'Contact', d: 'Phone numbers (PIN required)', href: '#casa-privado' },
               { icon: 'pin', t: 'Getting here', d: 'Address and access to the complex', href: '#casa-acceso' },
               { icon: 'rules', t: 'House rules', d: 'The basics', href: '#casa-normas' }
             ]
