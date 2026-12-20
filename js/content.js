@@ -200,7 +200,7 @@ const CONTENT = {
               {
                 id: 'casa-cocina',
                 t: 'Cocina',
-                d: 'Está totalmente equipada, incluyendo lavavajillas, horno y microondas. Además hay café, aceite, sal y todo lo esencial para poder cocinar sin tener que comprarlo todo el primer día. También hay lavadora, con jabón y suavizante ya disponibles.'
+                d: 'Está totalmente equipada, incluyendo lavavajillas, horno y microondas. Además hay café, aceite, sal y todo lo esencial para poder cocinar sin tener que comprarlo todo el primer día. También hay lavadora, con jabón y suavizante ya disponibles.\nLas cortinas de la cocina llevan un sistema de imanes, un poco raro la primera vez: no hay que tirar de ellas, se despegan.'
               },
               {
                 id: 'casa-ropa',
@@ -215,7 +215,7 @@ const CONTENT = {
               {
                 id: 'casa-salon',
                 t: 'El salón',
-                d: 'El sillón se abre con una palanca que hay en el lateral. Ese trono lo envidia hasta el rey emérito.\nLas cortinas llevan un sistema de imanes, un poco raro la primera vez: no hay que tirar de ellas, se despegan.'
+                d: 'El sillón se abre con una palanca que hay en el lateral. Ese trono lo envidia hasta el rey emérito.'
               },
               {
                 id: 'casa-piscina',
@@ -793,7 +793,7 @@ const CONTENT = {
               {
                 id: 'casa-cocina',
                 t: 'Kitchen',
-                d: "It is fully equipped, including a dishwasher, oven, and microwave. Essentials like coffee, cooking oil, salt, and basic cooking items are provided so you don't have to buy everything on day one. There is also a washing machine, with detergent and fabric softener ready to use."
+                d: "It is fully equipped, including a dishwasher, oven, and microwave. Essentials like coffee, cooking oil, salt, and basic cooking items are provided so you don't have to buy everything on day one. There is also a washing machine, with detergent and fabric softener ready to use.\nThe kitchen curtains work with magnets, which is a little odd the first time: do not pull them, they come apart."
               },
               {
                 id: 'casa-ropa',
@@ -808,7 +808,7 @@ const CONTENT = {
               {
                 id: 'casa-salon',
                 t: 'The living room',
-                d: 'The armchair reclines using a lever on its side. It is the most comfortable seat in the house by some distance.\nThe curtains work with magnets, which is a little odd the first time: do not pull them, they come apart.'
+                d: 'The armchair reclines using a lever on its side. It is the most comfortable seat in the house by some distance.'
               },
               {
                 id: 'casa-piscina',
